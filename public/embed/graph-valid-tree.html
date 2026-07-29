@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Graph Valid Tree — BFS",
+  "url": "https://leetcode.com/problems/graph-valid-tree/",
+  "input": "n = 5, edges = [[0, 1], [0, 2], [0, 3], [1, 4]]",
+  "output": "True",
+  "structure": "Queue of (node, parent)",
+  "visual": {
+    "type": "graph",
+    "positions": {
+      "0": [
+        50,
+        105
+      ],
+      "1": [
+        205,
+        35
+      ],
+      "2": [
+        205,
+        105
+      ],
+      "3": [
+        205,
+        175
+      ],
+      "4": [
+        375,
+        35
+      ]
+    },
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Start from node 0 with a fake parent",
+      "active": [
+        "0"
+      ],
+      "structure": [
+        "(0, -1)"
+      ],
+      "map": "visited = {0}"
+    },
+    {
+      "operation": "Visit 0 and enqueue each unseen neighbour",
+      "active": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "done": [
+        "0"
+      ],
+      "structure": [
+        "(1, 0)",
+        "(2, 0)",
+        "(3, 0)"
+      ],
+      "map": "the parent prevents treating the return edge as a cycle"
+    },
+    {
+      "operation": "Visit 1 and discover 4",
+      "active": [
+        "1",
+        "4"
+      ],
+      "done": [
+        "0",
+        "1"
+      ],
+      "structure": [
+        "(2, 0)",
+        "(3, 0)",
+        "(4, 1)"
+      ],
+      "map": "visited = {0, 1, 2, 3, 4}"
+    },
+    {
+      "operation": "Drain remaining nodes without seeing a non-parent repeat",
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "structure": [],
+      "map": "no cycle found"
+    },
+    {
+      "operation": "All n nodes were visited",
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "structure": [],
+      "map": "len(visited) = n → True"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Binary Tree Zigzag Level Order — BFS",
+  "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order/",
+  "input": "root = [3, 9, 20, null, null, 15, 7]",
+  "output": "[[3], [20, 9], [15, 7]]",
+  "structure": "Deque (front → back)",
+  "visual": {
+    "type": "graph",
+    "positions": {
+      "3": [
+        275,
+        12
+      ],
+      "7": [
+        525,
+        178
+      ],
+      "9": [
+        135,
+        95
+      ],
+      "15": [
+        345,
+        178
+      ],
+      "20": [
+        415,
+        95
+      ]
+    },
+    "edges": [
+      [
+        "3",
+        "9"
+      ],
+      [
+        "3",
+        "20"
+      ],
+      [
+        "20",
+        "15"
+      ],
+      [
+        "20",
+        "7"
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Start BFS at the root",
+      "active": [
+        "3"
+      ],
+      "structure": [
+        "3"
+      ],
+      "map": "left to right\nanswer = []"
+    },
+    {
+      "operation": "Read level 0 from left to right",
+      "active": [
+        "3"
+      ],
+      "done": [
+        "3"
+      ],
+      "structure": [
+        "9",
+        "20"
+      ],
+      "map": "level = [3]\nanswer = [[3]]"
+    },
+    {
+      "operation": "Read level 1, then reverse it for zigzag order",
+      "active": [
+        "9",
+        "20"
+      ],
+      "done": [
+        "3",
+        "9",
+        "20"
+      ],
+      "structure": [
+        "15",
+        "7"
+      ],
+      "map": "level = [9, 20]\nreverse → [20, 9]"
+    },
+    {
+      "operation": "Read the final level from left to right",
+      "active": [
+        "15",
+        "7"
+      ],
+      "done": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+      ],
+      "structure": [],
+      "map": "level = [15, 7]\nanswer = [[3], [20, 9], [15, 7]]"
+    },
+    {
+      "operation": "Deque is empty; return the zigzag traversal",
+      "done": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+      ],
+      "structure": [],
+      "map": "return [[3], [20, 9], [15, 7]]"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

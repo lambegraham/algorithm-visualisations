@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Path With Minimum Effort — Dijkstra",
+  "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+  "input": "heights = [[1, 2, 2], [3, 8, 2], [5, 3, 5]]",
+  "output": "2",
+  "structure": "Min heap of (effort, row, col)",
+  "visual": {
+    "type": "grid",
+    "rows": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        3,
+        8,
+        2
+      ],
+      [
+        5,
+        3,
+        5
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Start at (0, 0) with effort 0",
+      "active": [
+        "0,0"
+      ],
+      "structure": [
+        "(0, 0, 0)"
+      ],
+      "map": "best effort is the maximum edge on a path"
+    },
+    {
+      "operation": "Pop (0, 0); push its improved neighbours",
+      "active": [
+        "0,0",
+        "0,1",
+        "1,0"
+      ],
+      "done": [
+        "0,0"
+      ],
+      "structure": [
+        "(1, 0, 1)",
+        "(2, 1, 0)"
+      ],
+      "map": "max(0, |1 − 2|) = 1"
+    },
+    {
+      "operation": "The low-effort top route reaches the target with provisional effort 3",
+      "active": [
+        "0,1",
+        "0,2",
+        "1,2"
+      ],
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "1,2"
+      ],
+      "structure": [
+        "(2, 1, 0)",
+        "(3, 2, 2)"
+      ],
+      "map": "height 8 would cost 6, so it is not chosen"
+    },
+    {
+      "operation": "Explore the lower route and improve the target to effort 2",
+      "active": [
+        "1,0",
+        "2,0",
+        "2,1",
+        "2,2"
+      ],
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "1,0",
+        "1,2",
+        "2,0",
+        "2,1"
+      ],
+      "structure": [
+        "(2, 2, 2)",
+        "(3, 2, 2)"
+      ],
+      "map": "every edge on this route changes height by at most 2"
+    },
+    {
+      "operation": "The minimum possible maximum effort is 2",
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "1,0",
+        "1,2",
+        "2,0",
+        "2,1",
+        "2,2"
+      ],
+      "structure": [],
+      "map": "return 2"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

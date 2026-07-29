@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Course Schedule — Kahn's BFS",
+  "url": "https://leetcode.com/problems/course-schedule/",
+  "input": "numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]",
+  "output": "True",
+  "structure": "Queue (front → back)",
+  "visual": {
+    "type": "graph",
+    "positions": {
+      "0": [
+        30,
+        105
+      ],
+      "1": [
+        205,
+        30
+      ],
+      "2": [
+        205,
+        180
+      ],
+      "3": [
+        390,
+        105
+      ]
+    },
+    "edges": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Build reversed edges; course 3 has no dependents",
+      "active": [
+        "3"
+      ],
+      "structure": [
+        "3"
+      ],
+      "map": "indegree = [2, 1, 1, 0]"
+    },
+    {
+      "operation": "Dequeue 3 and reduce prerequisites 1 and 2",
+      "active": [
+        "3",
+        "1",
+        "2"
+      ],
+      "done": [
+        "3"
+      ],
+      "structure": [
+        "1",
+        "2"
+      ],
+      "map": "indegree = [2, 0, 0, 0]"
+    },
+    {
+      "operation": "Process course 1",
+      "active": [
+        "1",
+        "0"
+      ],
+      "done": [
+        "3",
+        "1"
+      ],
+      "structure": [
+        "2"
+      ],
+      "map": "indegree[0] = 1"
+    },
+    {
+      "operation": "Process course 2; course 0 becomes ready",
+      "active": [
+        "2",
+        "0"
+      ],
+      "done": [
+        "3",
+        "1",
+        "2"
+      ],
+      "structure": [
+        "0"
+      ],
+      "map": "indegree[0] = 0"
+    },
+    {
+      "operation": "All 4 courses processed: no cycle",
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "structure": [],
+      "map": "finish = 4 → True"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

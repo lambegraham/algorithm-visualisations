@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Shortest Path in Binary Matrix — BFS",
+  "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+  "input": "grid = [[0, 1], [1, 0]]",
+  "output": "2",
+  "structure": "Queue of (distance, row, col)",
+  "visual": {
+    "type": "grid",
+    "rows": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "blocked": [
+      "0,1",
+      "1,0"
+    ]
+  },
+  "states": [
+    {
+      "operation": "Start distance is 1 because the starting cell counts",
+      "active": [
+        "0,0"
+      ],
+      "structure": [
+        "(1, 0, 0)"
+      ],
+      "map": "visited = {(0, 0)}"
+    },
+    {
+      "operation": "Pop (0, 0); diagonal movement is allowed",
+      "active": [
+        "0,0",
+        "1,1"
+      ],
+      "done": [
+        "0,0"
+      ],
+      "structure": [
+        "(2, 1, 1)"
+      ],
+      "map": "the seven other directions are blocked or out of bounds"
+    },
+    {
+      "operation": "First arrival at target is the shortest path",
+      "active": [
+        "1,1"
+      ],
+      "done": [
+        "0,0",
+        "1,1"
+      ],
+      "structure": [],
+      "map": "BFS explores in increasing distance order"
+    },
+    {
+      "operation": "Return its distance",
+      "done": [
+        "0,0",
+        "1,1"
+      ],
+      "structure": [],
+      "map": "return 2"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

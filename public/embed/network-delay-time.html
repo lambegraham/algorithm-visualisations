@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Network Delay Time — Dijkstra",
+  "url": "https://leetcode.com/problems/network-delay-time/",
+  "input": "times = [[1, 2, 1], [2, 3, 1], [1, 4, 4], [3, 4, 1]], n = 4, k = 1",
+  "output": "3",
+  "structure": "Min heap (time, node)",
+  "visual": {
+    "type": "graph",
+    "positions": {
+      "1": [
+        105,
+        95
+      ],
+      "2": [
+        270,
+        178
+      ],
+      "3": [
+        435,
+        178
+      ],
+      "4": [
+        580,
+        95
+      ]
+    },
+    "edges": [
+      [
+        "1",
+        "2",
+        "1"
+      ],
+      [
+        "2",
+        "3",
+        "1"
+      ],
+      [
+        "1",
+        "4",
+        "4"
+      ],
+      [
+        "3",
+        "4",
+        "1"
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Seed the min heap with the source node",
+      "active": [
+        "1"
+      ],
+      "structure": [
+        "(0, 1)"
+      ],
+      "map": "Weighted adjacency list\n1: [(2, 1), (4, 4)]\n2: [(3, 1)]\n3: [(4, 1)]"
+    },
+    {
+      "operation": "Pop (0, 1); relax edges to nodes 2 and 4",
+      "active": [
+        "1",
+        "2",
+        "4"
+      ],
+      "done": [
+        "1"
+      ],
+      "structure": [
+        "(1, 2)",
+        "(4, 4)"
+      ],
+      "map": "finalized = {1}\nshortest[2] = 1\nshortest[4] = 4"
+    },
+    {
+      "operation": "Pop (1, 2); relax node 3",
+      "active": [
+        "2",
+        "3"
+      ],
+      "done": [
+        "1",
+        "2"
+      ],
+      "structure": [
+        "(2, 3)",
+        "(4, 4)"
+      ],
+      "map": "finalized = {1, 2}\nshortest[3] = 2"
+    },
+    {
+      "operation": "Pop (2, 3); a faster route to node 4 is found",
+      "active": [
+        "3",
+        "4"
+      ],
+      "done": [
+        "1",
+        "2",
+        "3"
+      ],
+      "structure": [
+        "(3, 4)",
+        "(4, 4)"
+      ],
+      "map": "finalized = {1, 2, 3}\nshortest[4] = 3"
+    },
+    {
+      "operation": "Pop (3, 4); all nodes have their earliest time",
+      "active": [
+        "4"
+      ],
+      "done": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "structure": [
+        "(3, 4)",
+        "(4, 4)"
+      ],
+      "map": "finalized = {1, 2, 3, 4}\nlatest time = 3"
+    },
+    {
+      "operation": "Skip the stale (4, 4) entry and return 3",
+      "done": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "structure": [],
+      "map": "return 3"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

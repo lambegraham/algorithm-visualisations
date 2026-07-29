@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Swim in Rising Water — Binary Search + BFS",
+  "url": "https://leetcode.com/problems/swim-in-rising-water/",
+  "input": "grid = [[0, 2], [1, 3]]",
+  "output": "3",
+  "structure": "Queue (front → back)",
+  "visual": {
+    "type": "grid",
+    "rows": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Try time = 1; only elevations 0 and 1 are available",
+      "active": [
+        "0,0",
+        "1,0"
+      ],
+      "structure": [
+        "(0, 0)"
+      ],
+      "map": "binary search: left = 0, right = 3, mid = 1"
+    },
+    {
+      "operation": "BFS cannot enter the destination at elevation 3",
+      "active": [
+        "1,0"
+      ],
+      "done": [
+        "0,0",
+        "1,0"
+      ],
+      "structure": [],
+      "map": "time 1 fails → left = 2"
+    },
+    {
+      "operation": "Try time = 2; destination remains above water",
+      "active": [
+        "0,0",
+        "0,1",
+        "1,0"
+      ],
+      "structure": [
+        "(0, 0)"
+      ],
+      "map": "mid = 2"
+    },
+    {
+      "operation": "Try time = 3; BFS reaches the target",
+      "active": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "done": [
+        "0,0",
+        "0,1"
+      ],
+      "structure": [
+        "(1, 1)"
+      ],
+      "map": "mid = 3 works → search lower"
+    },
+    {
+      "operation": "Smallest working time found",
+      "done": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "structure": [],
+      "map": "return 3"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

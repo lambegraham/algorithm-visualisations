@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Product of Array Except Self",
+  "url": "https://leetcode.com/problems/product-of-array-except-self/",
+  "input": "nums = [2, 4, 6, 3]",
+  "output": "[72, 36, 24, 48]",
+  "structure": "Prefix / suffix state",
+  "visual": {
+    "type": "array",
+    "values": [
+      2,
+      4,
+      6,
+      3
+    ]
+  },
+  "states": [
+    {
+      "operation": "Start the left-to-right prefix pass",
+      "active": [
+        0
+      ],
+      "structure": [
+        "left = 1",
+        "res = [1, 1, 1, 1]"
+      ],
+      "map": "res[0] gets product before index 0"
+    },
+    {
+      "operation": "Finish prefixes",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "done": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "structure": [
+        "left = 144",
+        "res = [1, 2, 8, 48]"
+      ],
+      "map": "each slot holds all values to its left"
+    },
+    {
+      "operation": "Start right-to-left suffix pass",
+      "active": [
+        3
+      ],
+      "done": [
+        0,
+        1,
+        2
+      ],
+      "structure": [
+        "right = 1",
+        "res[3] = 48 × 1"
+      ],
+      "map": "multiply each stored prefix by its suffix"
+    },
+    {
+      "operation": "Apply the remaining suffixes",
+      "active": [
+        0,
+        1,
+        2
+      ],
+      "done": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "structure": [
+        "right = 144",
+        "res = [72, 36, 24, 48]"
+      ],
+      "map": "no division and no extra result array"
+    },
+    {
+      "operation": "Return the completed result array",
+      "done": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "structure": [
+        "[72, 36, 24, 48]"
+      ],
+      "map": "output = [72, 36, 24, 48]"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>

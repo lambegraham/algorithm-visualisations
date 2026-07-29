@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/embed/trace.css"></head>
+  <body>
+    <script id="trace-config" type="application/json">
+{
+  "title": "Find if Path Exists in Graph — BFS",
+  "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/",
+  "input": "n = 3, edges = [[0, 1], [1, 2]], source = 0, destination = 2",
+  "output": "True",
+  "structure": "Queue (front → back)",
+  "visual": {
+    "type": "graph",
+    "positions": {
+      "0": [
+        40,
+        105
+      ],
+      "1": [
+        225,
+        105
+      ],
+      "2": [
+        410,
+        105
+      ]
+    },
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "states": [
+    {
+      "operation": "Start source 0 in the queue",
+      "active": [
+        "0"
+      ],
+      "structure": [
+        "0"
+      ],
+      "map": "visited = {0}"
+    },
+    {
+      "operation": "Dequeue 0 and discover neighbour 1",
+      "active": [
+        "0",
+        "1"
+      ],
+      "done": [
+        "0"
+      ],
+      "structure": [
+        "1"
+      ],
+      "map": "visited = {0, 1}"
+    },
+    {
+      "operation": "Dequeue 1 and discover destination 2",
+      "active": [
+        "1",
+        "2"
+      ],
+      "done": [
+        "0",
+        "1"
+      ],
+      "structure": [
+        "2"
+      ],
+      "map": "visited = {0, 1, 2}"
+    },
+    {
+      "operation": "Dequeue 2: it is the destination",
+      "done": [
+        "0",
+        "1",
+        "2"
+      ],
+      "structure": [],
+      "map": "return True"
+    }
+  ]
+}
+    </script>
+    <script src="/embed/trace-runner.js"></script>
+  </body>
+</html>
