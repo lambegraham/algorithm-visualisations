@@ -6,39 +6,40 @@
 {
   "title": "Two Sum — Hash Map",
   "url": "https://leetcode.com/problems/two-sum/",
-  "input": "nums = [2, 7, 11, 15], target = 9",
-  "output": "[0, 1]",
+  "input": "nums = [4, 1, 9, 6, 3], target = 9",
+  "output": "[3, 4]",
   "structure": "Hash map (value → index)",
   "visual": {
     "type": "array",
     "values": [
-      2,
-      7,
-      11,
-      15
+      4,
+      1,
+      9,
+      6,
+      3
     ]
   },
   "states": [
     {
-      "operation": "Read index 0: number 2 needs complement 7",
+      "operation": "Read index 0: number 4 needs complement 5",
       "active": [
         0
       ],
       "structure": [],
-      "map": "diff = 9 − 2 = 7"
+      "map": "diff = 9 − 4 = 5"
     },
     {
-      "operation": "7 is not stored yet; record 2 → 0",
+      "operation": "5 is not stored yet; record 4 → 0",
       "done": [
         0
       ],
       "structure": [
-        "2 → 0"
+        "4 → 0"
       ],
-      "map": "prevMap = {2: 0}"
+      "map": "prevMap = {4: 0}"
     },
     {
-      "operation": "Read index 1: number 7 needs complement 2",
+      "operation": "Read index 1: number 1 needs complement 8",
       "active": [
         1
       ],
@@ -46,24 +47,123 @@
         0
       ],
       "structure": [
-        "2 → 0"
+        "4 → 0"
       ],
-      "map": "diff = 9 − 7 = 2"
+      "map": "diff = 9 − 1 = 8"
     },
     {
-      "operation": "2 is in the map, so return its index and this index",
-      "active": [
+      "operation": "8 is not stored yet; record 1 → 1",
+      "done": [
         0,
         1
+      ],
+      "structure": [
+        "4 → 0",
+        "1 → 1"
+      ],
+      "map": "prevMap = {4: 0, 1: 1}"
+    },
+    {
+      "operation": "Read index 2: number 9 needs complement 0",
+      "active": [
+        2
       ],
       "done": [
         0,
         1
       ],
       "structure": [
-        "2 → 0"
+        "4 → 0",
+        "1 → 1"
       ],
-      "map": "return [0, 1]"
+      "map": "diff = 9 − 9 = 0"
+    },
+    {
+      "operation": "0 is not stored yet; record 9 → 2",
+      "done": [
+        0,
+        1,
+        2
+      ],
+      "structure": [
+        "4 → 0",
+        "1 → 1",
+        "9 → 2"
+      ],
+      "map": "prevMap = {4: 0, 1: 1, 9: 2}"
+    },
+    {
+      "operation": "Read index 3: number 6 needs complement 3",
+      "active": [
+        3
+      ],
+      "done": [
+        0,
+        1,
+        2
+      ],
+      "structure": [
+        "4 → 0",
+        "1 → 1",
+        "9 → 2"
+      ],
+      "map": "diff = 9 − 6 = 3"
+    },
+    {
+      "operation": "3 is not stored yet; record 6 → 3",
+      "done": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "structure": [
+        "4 → 0",
+        "1 → 1",
+        "9 → 2",
+        "6 → 3"
+      ],
+      "map": "prevMap = {4: 0, 1: 1, 9: 2, 6: 3}"
+    },
+    {
+      "operation": "Read index 4: number 3 needs complement 6",
+      "active": [
+        4
+      ],
+      "done": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "structure": [
+        "4 → 0",
+        "1 → 1",
+        "9 → 2",
+        "6 → 3"
+      ],
+      "map": "diff = 9 − 3 = 6"
+    },
+    {
+      "operation": "6 is in the map, so return its index and this index",
+      "active": [
+        3,
+        4
+      ],
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "structure": [
+        "4 → 0",
+        "1 → 1",
+        "9 → 2",
+        "6 → 3"
+      ],
+      "map": "return [3, 4]"
     }
   ]
 }

@@ -31,7 +31,7 @@ describe("visualisation problem context", () => {
     [
       "number-of-provinces-dfs.html",
       "https://leetcode.com/problems/number-of-provinces/",
-      "isConnected = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]",
+      "isConnected = [[1, 1, 1, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]",
       "2 provinces",
       "Stack",
     ],
@@ -46,13 +46,49 @@ describe("visualisation problem context", () => {
     ["product-array-except-self.html", "https://leetcode.com/problems/product-of-array-except-self/", "nums = [2, 4, 6, 3]", "[72, 36, 24, 48]", "Prefix / suffix"],
     ["course-schedule.html", "https://leetcode.com/problems/course-schedule/", "numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]", "True", "Queue"],
     ["course-schedule-ii.html", "https://leetcode.com/problems/course-schedule-ii/", "numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]", "[0, 2, 1, 3]", "Queue"],
-    ["graph-valid-tree.html", "https://leetcode.com/problems/graph-valid-tree/", "n = 5, edges = [[0, 1], [0, 2], [0, 3], [1, 4]]", "True", "Queue"],
+    [
+      "graph-valid-tree.html",
+      "https://leetcode.com/problems/graph-valid-tree/",
+      "n = 6, edges = [[0, 1], [0, 2], [1, 3], [2, 3], [4, 5]]",
+      "False",
+      "Queue",
+    ],
     ["path-with-minimum-effort.html", "https://leetcode.com/problems/path-with-minimum-effort/", "heights = [[1, 2, 2], [3, 8, 2], [5, 3, 5]]", "2", "Min heap"],
-    ["swim-in-rising-water.html", "https://leetcode.com/problems/swim-in-rising-water/", "grid = [[0, 2], [1, 3]]", "3", "Queue"],
-    ["shortest-path-binary-matrix.html", "https://leetcode.com/problems/shortest-path-in-binary-matrix/", "grid = [[0, 1], [1, 0]]", "2", "Queue"],
-    ["find-path-exists-in-graph.html", "https://leetcode.com/problems/find-if-path-exists-in-graph/", "n = 3, edges = [[0, 1], [1, 2]], source = 0, destination = 2", "True", "Queue"],
-    ["minimum-health-to-reach-destination.html", "https://leetcode.com/problems/path-with-minimum-effort/", "edges = [[0, 1, 3], [1, 4, 5], [0, 2, 2], [2, 4, 8]]", "5", "Queue"],
-    ["two-sum.html", "https://leetcode.com/problems/two-sum/", "nums = [2, 7, 11, 15], target = 9", "[0, 1]", "Hash map"],
+    [
+      "swim-in-rising-water.html",
+      "https://leetcode.com/problems/swim-in-rising-water/",
+      "grid = [[0, 1, 2, 3, 4], [24, 23, 22, 21, 5], [12, 13, 14, 15, 16], [11, 17, 18, 19, 20], [10, 9, 8, 7, 6]]",
+      "16",
+      "Queue",
+    ],
+    [
+      "shortest-path-binary-matrix.html",
+      "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+      "grid = [[0, 0, 1, 0, 0], [1, 0, 1, 0, 1], [0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 0, 0, 0, 0]]",
+      "6",
+      "Queue",
+    ],
+    [
+      "find-path-exists-in-graph.html",
+      "https://leetcode.com/problems/find-if-path-exists-in-graph/",
+      "n = 6, edges = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [4, 5]], source = 0, destination = 5",
+      "True",
+      "Queue",
+    ],
+    [
+      "minimum-health-to-reach-destination.html",
+      "https://leetcode.com/problems/path-with-minimum-effort/",
+      "n = 7, edges = [[0, 1, 4], [0, 2, 2], [1, 3, 6], [2, 3, 5], [2, 4, 8], [3, 5, 7], [4, 5, 3], [5, 6, 7]], source = 0, destination = 6",
+      "7",
+      "Queue",
+    ],
+    [
+      "two-sum.html",
+      "https://leetcode.com/problems/two-sum/",
+      "nums = [4, 1, 9, 6, 3], target = 9",
+      "[3, 4]",
+      "Hash map",
+    ],
   ])("shows a source, example, result, and working structure for %s", (
     filename,
     leetCodeUrl,
@@ -109,4 +145,5 @@ describe("visualisation problem context", () => {
 
     expect(content).toContain('"Minimum Health to Reach Destination": "Related LeetCode problem"');
   });
+
 });

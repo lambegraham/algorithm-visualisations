@@ -6,29 +6,49 @@
 {
   "title": "Number of Provinces — iterative DFS",
   "url": "https://leetcode.com/problems/number-of-provinces/",
-  "input": "isConnected = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]",
+  "input": "isConnected = [[1, 1, 1, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]",
   "output": "2 provinces",
   "structure": "Stack (top → right)",
   "visual": {
     "type": "graph",
     "positions": {
       "0": [
-        165,
+        125,
         65
       ],
       "1": [
-        385,
-        65
+        275,
+        40
       ],
       "2": [
-        275,
-        178
+        220,
+        165
+      ],
+      "3": [
+        390,
+        70
+      ],
+      "4": [
+        410,
+        175
       ]
     },
     "edges": [
       [
         "0",
         "1"
+      ],
+      [
+        "0",
+        "2"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "3",
+        "4"
       ]
     ]
   },
@@ -41,54 +61,94 @@
       "structure": [
         "0"
       ],
-      "map": "Adjacency list\n0: [1]\n1: [0]\n2: []\nvisited = {0}"
+      "map": "Adjacency list\n0: [1, 2]\n1: [0, 2]\n2: [0, 1]\n3: [4]\n4: [3]\nvisited = {0}"
     },
     {
-      "operation": "Pop city 0 and push its unvisited neighbour",
+      "operation": "Pop city 0 and push both unvisited neighbours",
       "active": [
         "0",
-        "1"
+        "1",
+        "2"
       ],
       "done": [
         "0"
       ],
       "structure": [
-        "1"
+        "1",
+        "2"
       ],
-      "map": "visited = {0, 1}\nstack = [1]"
+      "map": "visited = {0, 1, 2}\nstack = [1, 2]"
     },
     {
-      "operation": "Pop city 1; its only neighbour is already visited",
-      "active": [
-        "1"
-      ],
-      "done": [
-        "0",
-        "1"
-      ],
-      "structure": [],
-      "map": "province 1 complete"
-    },
-    {
-      "operation": "City 2 is unvisited: start province 2",
+      "operation": "Pop city 2; both neighbours are already visited",
       "active": [
         "2"
       ],
       "done": [
         "0",
-        "1"
+        "2"
       ],
       "structure": [
-        "2"
+        "1"
       ],
-      "map": "visited = {0, 1, 2}\nprovinces = 2"
+      "map": "visited = {0, 1, 2}\nstack = [1]"
     },
     {
-      "operation": "The stack drains; all cities are covered",
+      "operation": "Pop city 1; province 1 is complete",
+      "active": [
+        "1"
+      ],
       "done": [
         "0",
         "1",
         "2"
+      ],
+      "structure": [],
+      "map": "visited = {0, 1, 2}\nstack = []"
+    },
+    {
+      "operation": "City 3 is unvisited: start province 2",
+      "active": [
+        "3"
+      ],
+      "done": [
+        "0",
+        "1",
+        "2"
+      ],
+      "structure": [
+        "3"
+      ],
+      "map": "visited = {0, 1, 2, 3}\nprovinces = 2"
+    },
+    {
+      "operation": "Pop city 3 and push its unvisited neighbour",
+      "active": [
+        "3",
+        "4"
+      ],
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "structure": [
+        "4"
+      ],
+      "map": "visited = {0, 1, 2, 3, 4}\nstack = [4]"
+    },
+    {
+      "operation": "Pop city 4; its neighbour is already visited",
+      "active": [
+        "4"
+      ],
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
       ],
       "structure": [],
       "map": "return 2 provinces"
