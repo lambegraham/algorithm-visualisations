@@ -23,6 +23,7 @@ describe("algorithm visualisation catalogue", () => {
       "find-path-exists-in-graph",
       "minimum-health-to-reach-destination",
       "two-sum",
+      "subarray-sum-equals-k",
     ]);
   });
 
@@ -76,11 +77,12 @@ describe("algorithm visualisation catalogue", () => {
     expect(filterVisualisations("Arrays").map((visualisation) => visualisation.slug)).toEqual([
       "product-array-except-self",
       "two-sum",
+      "subarray-sum-equals-k",
     ]);
   });
 
   it("returns the full catalogue when All categories is selected", () => {
-    expect(filterVisualisations("All")).toHaveLength(14);
+    expect(filterVisualisations("All")).toHaveLength(15);
   });
 
   it("resolves a clean embed route to its standalone visualisation source", () => {

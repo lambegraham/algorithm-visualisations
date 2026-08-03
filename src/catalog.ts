@@ -90,6 +90,9 @@ export const visualisations: Visualisation[] = [
   {
     category: "Arrays", description: "Watch each complement lookup build the hash map until the pair is found.", embedPath: "/embed/two-sum.html", leetCode: 1, leetCodeUrl: "https://leetcode.com/problems/two-sum/", path: "/two-sum/", slug: "two-sum", tags: ["Array", "Hash map"], title: "Two Sum",
   },
+  {
+    category: "Arrays", description: "Follow prefix-sum checkpoints as a hash map counts every subarray that totals k.", embedPath: "/embed/subarray-sum-equals-k.html", leetCode: 560, leetCodeUrl: "https://leetcode.com/problems/subarray-sum-equals-k/", path: "/subarray-sum-equals-k/", slug: "subarray-sum-equals-k", tags: ["Array", "Prefix sum", "Hash map"], title: "Subarray Sum Equals K",
+  },
 ];
 
 export const categories: Category[] = ["All", "Trees", "Graphs", "Arrays"];

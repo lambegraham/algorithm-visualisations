@@ -89,6 +89,13 @@ describe("visualisation problem context", () => {
       "[3, 4]",
       "Hash map",
     ],
+    [
+      "subarray-sum-equals-k.html",
+      "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "nums = [2, -1, 1, 2], k = 2",
+      "4 subarrays",
+      "prefixSums",
+    ],
   ])("shows a source, example, result, and working structure for %s", (
     filename,
     leetCodeUrl,
@@ -120,6 +127,7 @@ describe("visualisation problem context", () => {
     "find-path-exists-in-graph.html",
     "minimum-health-to-reach-destination.html",
     "two-sum.html",
+    "subarray-sum-equals-k.html",
   ];
 
   it.each(embedFiles)("uses the shared trace assets for %s", (filename) => {
