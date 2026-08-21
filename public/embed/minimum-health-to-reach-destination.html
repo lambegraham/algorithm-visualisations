@@ -6,8 +6,8 @@
 {
   "title": "Minimum Health to Reach Destination",
   "url": "https://leetcode.com/problems/path-with-minimum-effort/",
-  "input": "edges = [[0, 1, 3], [1, 4, 5], [0, 2, 2], [2, 4, 8]]",
-  "output": "5",
+  "input": "n = 7, edges = [[0, 1, 4], [0, 2, 2], [1, 3, 6], [2, 3, 5], [2, 4, 8], [3, 5, 7], [4, 5, 3], [5, 6, 7]], source = 0, destination = 6",
+  "output": "7",
   "structure": "Queue (front → back)",
   "visual": {
     "type": "graph",
@@ -17,28 +17,35 @@
         105
       ],
       "1": [
-        195,
-        35
+        145,
+        30
       ],
       "2": [
-        195,
-        175
+        145,
+        180
+      ],
+      "3": [
+        260,
+        70
       ],
       "4": [
-        380,
-        105
+        260,
+        170
+      ],
+      "5": [
+        370,
+        120
+      ],
+      "6": [
+        455,
+        120
       ]
     },
     "edges": [
       [
         0,
         1,
-        "3"
-      ],
-      [
-        1,
-        4,
-        "5"
+        "4"
       ],
       [
         0,
@@ -46,9 +53,34 @@
         "2"
       ],
       [
+        1,
+        3,
+        "6"
+      ],
+      [
+        2,
+        3,
+        "5"
+      ],
+      [
         2,
         4,
         "8"
+      ],
+      [
+        3,
+        5,
+        "7"
+      ],
+      [
+        4,
+        5,
+        "3"
+      ],
+      [
+        5,
+        6,
+        "7"
       ]
     ]
   },
@@ -65,14 +97,18 @@
       ],
       "edgeStates": {
         "0-1": "allowed",
-        "1-4": "blocked",
         "0-2": "allowed",
-        "2-4": "blocked"
+        "1-3": "blocked",
+        "2-3": "blocked",
+        "2-4": "blocked",
+        "3-5": "blocked",
+        "4-5": "allowed",
+        "5-6": "blocked"
       },
       "map": "binary search threshold = 4"
     },
     {
-      "operation": "BFS cannot cross either red destination edge",
+      "operation": "BFS visits 1 and 2, but neither can advance",
       "done": [
         "0",
         "1",
@@ -81,62 +117,207 @@
       "structure": [],
       "edgeStates": {
         "0-1": "allowed",
-        "1-4": "blocked",
         "0-2": "allowed",
-        "2-4": "blocked"
+        "1-3": "blocked",
+        "2-3": "blocked",
+        "2-4": "blocked",
+        "3-5": "blocked",
+        "4-5": "allowed",
+        "5-6": "blocked"
       },
       "map": "health 4 fails → raise lower bound"
     },
     {
-      "operation": "Try health = 5; edge 1 → 4 becomes available",
+      "operation": "Try health = 6; both branches connect to node 3",
       "active": [
         "0",
         "1",
-        "4"
+        "2",
+        "3"
       ],
       "structure": [
         "0"
       ],
       "edgeStates": {
         "0-1": "allowed",
-        "1-4": "allowed",
         "0-2": "allowed",
-        "2-4": "blocked"
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "blocked",
+        "4-5": "allowed",
+        "5-6": "blocked"
       },
-      "map": "health = 5"
+      "map": "binary search threshold = 6"
     },
     {
-      "operation": "BFS reaches 4 through 0 → 1 → 4",
-      "done": [
-        "0",
-        "1",
-        "4"
-      ],
-      "structure": [],
-      "edgeStates": {
-        "0-1": "allowed",
-        "1-4": "allowed",
-        "0-2": "allowed",
-        "2-4": "blocked"
-      },
-      "map": "health 5 works → search lower"
-    },
-    {
-      "operation": "Minimum sufficient initial health",
+      "operation": "BFS drains at node 3; edges 2 → 4 and 3 → 5 are blocked",
       "done": [
         "0",
         "1",
         "2",
-        "4"
+        "3"
       ],
       "structure": [],
       "edgeStates": {
         "0-1": "allowed",
-        "1-4": "allowed",
         "0-2": "allowed",
-        "2-4": "blocked"
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "blocked",
+        "4-5": "allowed",
+        "5-6": "blocked"
       },
-      "map": "return 5"
+      "map": "health 6 fails → raise lower bound to 7"
+    },
+    {
+      "operation": "Try health = 7; start BFS from source 0",
+      "active": [
+        "0"
+      ],
+      "structure": [
+        "0"
+      ],
+      "edgeStates": {
+        "0-1": "allowed",
+        "0-2": "allowed",
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "allowed",
+        "4-5": "allowed",
+        "5-6": "allowed"
+      },
+      "map": "binary search threshold = 7"
+    },
+    {
+      "operation": "Visit 0 and enqueue neighbours 1 and 2",
+      "active": [
+        "1",
+        "2"
+      ],
+      "done": [
+        "0"
+      ],
+      "structure": [
+        "1",
+        "2"
+      ],
+      "edgeStates": {
+        "0-1": "allowed",
+        "0-2": "allowed",
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "allowed",
+        "4-5": "allowed",
+        "5-6": "allowed"
+      },
+      "map": "visited = {0, 1, 2}"
+    },
+    {
+      "operation": "Visit 1 and enqueue 3; visit 2 but skip blocked edge to 4",
+      "active": [
+        "3"
+      ],
+      "done": [
+        "0",
+        "1",
+        "2"
+      ],
+      "structure": [
+        "3"
+      ],
+      "edgeStates": {
+        "0-1": "allowed",
+        "0-2": "allowed",
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "allowed",
+        "4-5": "allowed",
+        "5-6": "allowed"
+      },
+      "map": "visited = {0, 1, 2, 3}"
+    },
+    {
+      "operation": "Visit 3 and enqueue 5",
+      "active": [
+        "5"
+      ],
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "structure": [
+        "5"
+      ],
+      "edgeStates": {
+        "0-1": "allowed",
+        "0-2": "allowed",
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "allowed",
+        "4-5": "allowed",
+        "5-6": "allowed"
+      },
+      "map": "path so far: 0 → 1 → 3 → 5"
+    },
+    {
+      "operation": "Visit 5 and enqueue destination 6",
+      "active": [
+        "6"
+      ],
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "structure": [
+        "4",
+        "6"
+      ],
+      "edgeStates": {
+        "0-1": "allowed",
+        "0-2": "allowed",
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "allowed",
+        "4-5": "allowed",
+        "5-6": "allowed"
+      },
+      "map": "edge 5 → 4 also enqueues 4 before 6"
+    },
+    {
+      "operation": "Visit 4, then dequeue destination 6",
+      "done": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "structure": [],
+      "edgeStates": {
+        "0-1": "allowed",
+        "0-2": "allowed",
+        "1-3": "allowed",
+        "2-3": "allowed",
+        "2-4": "blocked",
+        "3-5": "allowed",
+        "4-5": "allowed",
+        "5-6": "allowed"
+      },
+      "map": "health 7 works; binary search returns 7"
     }
   ]
 }

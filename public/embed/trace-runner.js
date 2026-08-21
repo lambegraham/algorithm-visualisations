@@ -235,6 +235,39 @@ function renderArray(state) {
   $("stage").replaceChildren(array);
 }
 
+function renderPrefixPath(state) {
+  const path = createElement("div", "prefix-path");
+  const checkpoints = c.visual.prefixSums;
+
+  checkpoints.forEach((sum, checkpointIndex) => {
+    const checkpoint = createElement(
+      "div",
+      [
+        "checkpoint",
+        state.active?.includes(checkpointIndex) ? "active" : "",
+        state.done?.includes(checkpointIndex) ? "done" : "",
+        state.match?.includes(checkpointIndex) ? "match" : "",
+      ].filter(Boolean).join(" "),
+    );
+    checkpoint.append(
+      createElement("small", "", checkpointIndex === 0 ? "before nums" : `after index ${checkpointIndex - 1}`),
+      createElement("strong", "", `sum ${sum}`),
+    );
+    path.append(checkpoint);
+
+    if (checkpointIndex < checkpoints.length - 1) {
+      const segment = createElement("div", "prefix-segment");
+      segment.textContent = `${c.visual.values[checkpointIndex] >= 0 ? "+" : ""}${c.visual.values[checkpointIndex]}`;
+      if (state.range?.includes(checkpointIndex)) {
+        segment.classList.add("range");
+      }
+      path.append(segment);
+    }
+  });
+
+  $("stage").replaceChildren(path);
+}
+
 function renderGraph(state) {
   const positions = c.visual.positions;
   const graph = createElement("div", "graph");
@@ -302,6 +335,8 @@ function render() {
     renderGrid(state);
   } else if (c.visual.type === "array") {
     renderArray(state);
+  } else if (c.visual.type === "prefix-path") {
+    renderPrefixPath(state);
   } else if (c.visual.type === "graph") {
     renderGraph(state);
   } else {

@@ -6,84 +6,219 @@
 {
   "title": "Swim in Rising Water — Binary Search + BFS",
   "url": "https://leetcode.com/problems/swim-in-rising-water/",
-  "input": "grid = [[0, 2], [1, 3]]",
-  "output": "3",
+  "input": "grid = [[0, 1, 2, 3, 4], [24, 23, 22, 21, 5], [12, 13, 14, 15, 16], [11, 17, 18, 19, 20], [10, 9, 8, 7, 6]]",
+  "output": "16",
   "structure": "Queue (front → back)",
   "visual": {
     "type": "grid",
     "rows": [
       [
         0,
-        2
+        1,
+        2,
+        3,
+        4
       ],
       [
-        1,
-        3
+        24,
+        23,
+        22,
+        21,
+        5
+      ],
+      [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        11,
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        10,
+        9,
+        8,
+        7,
+        6
       ]
     ]
   },
   "states": [
     {
-      "operation": "Try time = 1; only elevations 0 and 1 are available",
+      "operation": "Try time = 12; BFS follows elevations 0 through 5",
       "active": [
-        "0,0",
-        "1,0"
-      ],
-      "structure": [
-        "(0, 0)"
-      ],
-      "map": "binary search: left = 0, right = 3, mid = 1"
-    },
-    {
-      "operation": "BFS cannot enter the destination at elevation 3",
-      "active": [
-        "1,0"
+        "1,4"
       ],
       "done": [
         "0,0",
-        "1,0"
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4"
+      ],
+      "structure": [
+        "(1, 4)"
+      ],
+      "map": "binary search: left = 0, right = 24, mid = 12"
+    },
+    {
+      "operation": "From elevation 5, both routes toward the target are still too high",
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4"
       ],
       "structure": [],
-      "map": "time 1 fails → left = 2"
+      "map": "16 and 21 are blocked; time 12 fails → left = 13"
     },
     {
-      "operation": "Try time = 2; destination remains above water",
+      "operation": "Try time = 18; elevation 16 opens the route into the spiral",
       "active": [
-        "0,0",
-        "0,1",
-        "1,0"
-      ],
-      "structure": [
-        "(0, 0)"
-      ],
-      "map": "mid = 2"
-    },
-    {
-      "operation": "Try time = 3; BFS reaches the target",
-      "active": [
-        "0,0",
-        "0,1",
-        "1,1"
+        "2,4",
+        "2,3"
       ],
       "done": [
         "0,0",
-        "0,1"
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4",
+        "2,4"
       ],
       "structure": [
-        "(1, 1)"
+        "(2, 3)"
       ],
-      "map": "mid = 3 works → search lower"
+      "map": "left = 13, right = 24, mid = 18"
     },
     {
-      "operation": "Smallest working time found",
+      "operation": "BFS explores the open 17 and 18 branches, then discovers the destination",
+      "active": [
+        "3,0",
+        "4,0",
+        "4,4"
+      ],
       "done": [
         "0,0",
         "0,1",
-        "1,0",
-        "1,1"
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4",
+        "2,0",
+        "2,1",
+        "2,2",
+        "2,3",
+        "2,4",
+        "3,1",
+        "3,2",
+        "4,1",
+        "4,2",
+        "4,3"
+      ],
+      "structure": [
+        "(3, 0)",
+        "(4, 0)",
+        "(4, 4)"
+      ],
+      "map": "time 18 works → answer = 18, right = 17"
+    },
+    {
+      "operation": "Try time = 15; BFS stalls at elevation 5 again",
+      "active": [
+        "1,4"
+      ],
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4"
       ],
       "structure": [],
-      "map": "return 3"
+      "map": "left = 13, right = 17, mid = 15; 16 is blocked → left = 16"
+    },
+    {
+      "operation": "Try time = 16; BFS crosses the exact bottleneck",
+      "active": [
+        "2,4",
+        "2,3"
+      ],
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4",
+        "2,4"
+      ],
+      "structure": [
+        "(2, 3)"
+      ],
+      "map": "left = 16, right = 17, mid = 16"
+    },
+    {
+      "operation": "The route continues around the spiral to the destination",
+      "active": [
+        "4,4"
+      ],
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4",
+        "2,0",
+        "2,1",
+        "2,2",
+        "2,3",
+        "2,4",
+        "3,0",
+        "4,0",
+        "4,1",
+        "4,2",
+        "4,3"
+      ],
+      "structure": [
+        "(4, 4)"
+      ],
+      "map": "time 16 works → answer = 16, right = 15"
+    },
+    {
+      "operation": "The search bounds cross; 16 is the smallest working time",
+      "done": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "1,4",
+        "2,0",
+        "2,1",
+        "2,2",
+        "2,3",
+        "2,4",
+        "3,0",
+        "4,0",
+        "4,1",
+        "4,2",
+        "4,3",
+        "4,4"
+      ],
+      "structure": [],
+      "map": "left = 16, right = 15 → return 16"
     }
   ]
 }
