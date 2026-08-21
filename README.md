@@ -4,15 +4,19 @@ Interactive, step-by-step traces for common data-structure and algorithm pattern
 visualisation shows the example input and output alongside the changing queue, stack, heap,
 graph, grid, or array state.
 
-[View the live site](https://algorithm-visualisations-nine.vercel.app)
+**[Explore the live visualisations](https://algorithm-visualisations-nine.vercel.app)**
+
+[![Preview of the Algorithm Visualisations website](docs/githubpic.jpg)](https://algorithm-visualisations-nine.vercel.app)
 
 ## Features
 
-- Fourteen interactive traces across trees, graphs, and arrays
+- Fifteen interactive traces across trees, graphs, and arrays
 - Play, pause, previous, next, and restart controls
-- Responsive layouts with light and dark colour schemes
+- Responsive, dark-themed layouts for desktop and mobile
 - Standalone routes suitable for Notion embeds
 - Reference implementations with local syntax highlighting
+- Category filters, direct LeetCode links, and one-click Notion URL copying
+- Privacy-friendly Vercel Analytics
 
 ## Development
 
@@ -37,6 +41,7 @@ npm run build
 src/                    React catalogue and tests
 public/embed/           Trace configurations, runner, and shared styles
 public/<problem>/       Standalone route wrappers
+docs/                   Project preview image
 vercel.json             Routing and browser security headers
 ```
 

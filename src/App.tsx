@@ -47,28 +47,43 @@ export default function App() {
     <>
         <main className="site-shell">
           <header className="masthead">
-            <p className="eyebrow">Graham’s algorithm library</p>
+            <div className="utility-row">
+              <p className="wordmark"><span aria-hidden="true">›_</span> algorithm visualisations</p>
+              <p className="utility-status"><span aria-hidden="true"></span> 15 interactive traces</p>
+            </div>
             <div className="hero-grid">
               <div>
-                <h1>See the state change.</h1>
+                <p className="eyebrow">A learning debugger for DSA</p>
+                <h1>Trace the<br /><em>state change.</em></h1>
                 <p className="hero-copy">
-                  Interactive traces for the exact queues, stacks, trees, graphs, and loops that
-                  make algorithm patterns click.
+                  Step through the exact queue, stack, heap, graph, or window state that makes an
+                  algorithm click.
                 </p>
               </div>
-              <p className="embed-note">
-                <strong>Notion-ready</strong>
-                <span>
-                  Copy a visualisation URL, then paste it into a <code>/embed</code> block.
-                </span>
-              </p>
+              <aside className="trace-preview" aria-label="Example trace state">
+                <div className="preview-topline">
+                  <span>live trace</span>
+                  <span>step 5 / 7</span>
+                </div>
+                <div className="preview-array" aria-label="Example input values">
+                  <span>1</span><span>2</span><span>1</span><span>0</span><span className="active">4</span><span>2</span><span>6</span>
+                </div>
+                <div className="preview-state">
+                  <p><span>deque</span><strong>[4@4]</strong></p>
+                  <p><span>window max</span><strong>4</strong></p>
+                </div>
+              </aside>
             </div>
+            <p className="embed-note">
+              <strong>Notion-ready</strong>
+              <span>Copy a visualisation URL and paste it into a <code>/embed</code> block.</span>
+            </p>
           </header>
 
           <section className="library" aria-labelledby="library-heading">
             <div className="library-bar">
               <div>
-                <p className="section-kicker">Browse by pattern</p>
+                <p className="section-kicker">Choose a pattern</p>
                 <h2 id="library-heading">Visualisations</h2>
               </div>
               <span className="count" aria-live="polite">
@@ -118,7 +133,7 @@ export default function App() {
                     </ul>
                     <div className="card-actions">
                       <a className="button button-primary" href={visualisation.path}>
-                        Open visualisation <span aria-hidden="true">→</span>
+                        Open trace <span aria-hidden="true">→</span>
                       </a>
                       <button
                         className="button button-secondary"
